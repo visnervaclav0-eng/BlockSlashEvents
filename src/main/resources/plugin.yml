@@ -1,0 +1,1174 @@
+name: ServerCore
+version: 0.5.1
+main: cz.servercore.ServerCore
+api-version: '1.21'
+description: Modulární základ serverových nástrojů pro Minecraft
+softdepend: [LuckPerms, Vault, PlaceholderAPI]
+commands:
+  fly:
+    description: Létání
+    usage: /fly
+    permission: servercore.command.fly
+  tfly:
+    description: Dočasné létání
+    usage: /tfly
+    permission: servercore.command.tfly
+  flyspeed:
+    description: Rychlost létání
+    usage: /flyspeed
+    permission: servercore.command.flyspeed
+  walkspeed:
+    description: Rychlost chůze
+    usage: /walkspeed
+    permission: servercore.command.walkspeed
+  speed:
+    description: Rychlost pohybu
+    usage: /speed
+    permission: servercore.command.speed
+  heal:
+    description: Doplnění zdraví
+    usage: /heal
+    permission: servercore.command.heal
+  feed:
+    description: Doplnění hladu
+    usage: /feed
+    permission: servercore.command.feed
+  god:
+    description: Nesmrtelnost
+    usage: /god
+    permission: servercore.command.god
+  ungod:
+    description: Vypnutí nesmrtelnosti
+    usage: /ungod
+    permission: servercore.command.ungod
+  ext:
+    description: Uhašení
+    usage: /ext
+    permission: servercore.command.ext
+  repair:
+    description: Oprava předmětu
+    usage: /repair
+    permission: servercore.command.repair
+  clear:
+    description: Vymazání inventáře
+    usage: /clear
+    permission: servercore.command.clear
+  ping:
+    description: Ping hráče
+    usage: /ping
+    permission: servercore.command.ping
+  pos:
+    description: Souřadnice
+    usage: /pos
+    aliases: [coords]
+    permission: servercore.command.pos
+  glow:
+    description: Zvýraznění
+    usage: /glow
+    permission: servercore.command.glow
+  kill:
+    description: Zabití hráče
+    usage: /kill
+    permission: servercore.command.kill
+  vanish:
+    description: Skrytí hráče
+    usage: /vanish
+    aliases: [v]
+    permission: servercore.command.vanish
+  freeze:
+    description: Zmrazení
+    usage: /freeze
+    permission: servercore.command.freeze
+  gm:
+    description: Herní režim
+    usage: /gm
+    aliases: [gamemode]
+    permission: servercore.command.gm
+  gmc:
+    description: Creative
+    usage: /gmc
+    permission: servercore.command.gmc
+  gms:
+    description: Survival
+    usage: /gms
+    permission: servercore.command.gms
+  gma:
+    description: Adventure
+    usage: /gma
+    permission: servercore.command.gma
+  gmsp:
+    description: Spectator
+    usage: /gmsp
+    permission: servercore.command.gmsp
+  tp:
+    description: Teleport k hráči
+    usage: /tp
+    permission: servercore.command.tp
+  tphere:
+    description: Přivolání hráče
+    usage: /tphere
+    permission: servercore.command.tphere
+  tppos:
+    description: Teleport na souřadnice
+    usage: /tppos
+    permission: servercore.command.tppos
+  back:
+    description: Návrat
+    usage: /back
+    permission: servercore.command.back
+  dback:
+    description: Návrat na místo smrti
+    usage: /dback
+    permission: servercore.command.dback
+  spawn:
+    description: Teleport na spawn
+    usage: /spawn
+    permission: servercore.command.spawn
+  setspawn:
+    description: Nastavení spawnu
+    usage: /setspawn
+    permission: servercore.command.setspawn
+  top:
+    description: Teleport na povrch
+    usage: /top
+    permission: servercore.command.top
+  home:
+    description: Teleport domů
+    usage: /home
+    permission: servercore.command.home
+  homes:
+    description: Seznam domovů
+    usage: /homes
+    permission: servercore.command.homes
+  sethome:
+    description: Uložení domova
+    usage: /sethome
+    permission: servercore.command.sethome
+  delhome:
+    description: Smazání domova
+    usage: /delhome
+    permission: servercore.command.delhome
+  renamehome:
+    description: Přejmenování domova
+    usage: /renamehome
+    permission: servercore.command.renamehome
+  warp:
+    description: Teleport na warp
+    usage: /warp
+    permission: servercore.command.warp
+  warps:
+    description: Seznam warpů
+    usage: /warps
+    permission: servercore.command.warps
+  setwarp:
+    description: Vytvoření warpu
+    usage: /setwarp
+    permission: servercore.command.setwarp
+  delwarp:
+    description: Smazání warpu
+    usage: /delwarp
+    permission: servercore.command.delwarp
+  renamewarp:
+    description: Přejmenování warpu
+    usage: /renamewarp
+    permission: servercore.command.renamewarp
+  tpa:
+    description: Žádost o teleport
+    usage: /tpa
+    permission: servercore.command.tpa
+  tpahere:
+    description: Žádost o přivolání
+    usage: /tpahere
+    permission: servercore.command.tpahere
+  tpaccept:
+    description: Přijetí žádosti
+    usage: /tpaccept
+    permission: servercore.command.tpaccept
+  tpdeny:
+    description: Odmítnutí žádosti
+    usage: /tpdeny
+    permission: servercore.command.tpdeny
+  tpcancel:
+    description: Zrušení teleportu
+    usage: /tpcancel
+    permission: servercore.command.tpcancel
+  tptoggle:
+    description: Příjem žádostí
+    usage: /tptoggle
+    permission: servercore.command.tptoggle
+  day:
+    description: Den
+    usage: /day
+    permission: servercore.command.day
+  night:
+    description: Noc
+    usage: /night
+    permission: servercore.command.night
+  sun:
+    description: Jasno
+    usage: /sun
+    permission: servercore.command.sun
+  rain:
+    description: Déšť
+    usage: /rain
+    permission: servercore.command.rain
+  storm:
+    description: Bouřka
+    usage: /storm
+    permission: servercore.command.storm
+  workbench:
+    description: Virtuální crafting
+    usage: /workbench
+    aliases: [craft]
+    permission: servercore.command.workbench
+  enderchest:
+    description: Ender chest
+    usage: /enderchest
+    aliases: [ec, ender]
+    permission: servercore.command.enderchest
+  trash:
+    description: Odpadkový koš
+    usage: /trash
+    aliases: [disposal]
+    permission: servercore.command.trash
+  hat:
+    description: Klobouk
+    usage: /hat
+    permission: servercore.command.hat
+  msg:
+    description: Soukromá zpráva
+    usage: /msg
+    aliases: [tell, w]
+    permission: servercore.command.msg
+  reply:
+    description: Odpověď
+    usage: /reply
+    aliases: [r]
+    permission: servercore.command.reply
+  msgtoggle:
+    description: Příjem zpráv
+    usage: /msgtoggle
+    permission: servercore.command.msgtoggle
+  broadcast:
+    description: Oznámení
+    usage: /broadcast
+    aliases: [bc]
+    permission: servercore.command.broadcast
+  kick:
+    description: Vyhození hráče
+    usage: /kick
+    permission: servercore.command.kick
+  servercore:
+    description: Nápověda a správa
+    usage: /servercore
+    aliases: [sc]
+  primlaungugage:
+    description: language.desc
+    usage: /primlaungugage
+    aliases: [primarylanguage, primlanguage, primlaunguage]
+    permission: servercore.command.primlaungugage
+  balance:
+    description: eco.desc.balance
+    usage: /balance
+    aliases: [bal]
+    permission: servercore.command.balance
+  money:
+    description: eco.desc.money
+    usage: /money
+    permission: servercore.command.money
+  baltop:
+    description: eco.desc.baltop
+    usage: /baltop
+    aliases: [balancetop]
+    permission: servercore.command.baltop
+  pay:
+    description: eco.desc.pay
+    usage: /pay
+    permission: servercore.command.pay
+  paytoggle:
+    description: eco.desc.paytoggle
+    usage: /paytoggle
+    permission: servercore.command.paytoggle
+  eco:
+    description: eco.desc.eco
+    usage: /eco
+    aliases: [economy]
+    permission: servercore.command.eco
+  worth:
+    description: eco.desc.worth
+    usage: /worth
+    permission: servercore.command.worth
+  setworth:
+    description: eco.desc.setworth
+    usage: /setworth
+    permission: servercore.command.setworth
+  sell:
+    description: eco.desc.sell
+    usage: /sell
+    permission: servercore.command.sell
+  transactions:
+    description: eco.desc.transactions
+    usage: /transactions
+    aliases: [moneyhistory]
+    permission: servercore.command.transactions
+  sellgui:
+    description: eco.desc.sellgui
+    usage: /sellgui
+    permission: servercore.command.sellgui
+  worthlist:
+    description: eco.desc.worthlist
+    usage: /worthlist
+    permission: servercore.command.worthlist
+  kits:
+    description: kits.desc
+    usage: /kits
+    aliases: [kit]
+    permission: servercore.command.kits
+  showdomain:
+    description: domain.desc
+    usage: /showdomain [true|false]
+    permission: servercore.command.showdomain
+  priority:
+    description: priority.desc
+    usage: /priority [plugin] [commands]
+    permission: servercore.command.priority
+  item:
+    description: desc.item
+    usage: /item
+    permission: servercore.command.item
+  give:
+    description: desc.give
+    usage: /give
+    permission: servercore.command.give
+  giveall:
+    description: desc.giveall
+    usage: /giveall
+    permission: servercore.command.giveall
+  itemname:
+    description: desc.itemname
+    usage: /itemname
+    permission: servercore.command.itemname
+  itemlore:
+    description: desc.itemlore
+    usage: /itemlore
+    permission: servercore.command.itemlore
+  iteminfo:
+    description: desc.iteminfo
+    usage: /iteminfo
+    permission: servercore.command.iteminfo
+  enchant:
+    description: desc.enchant
+    usage: /enchant
+    permission: servercore.command.enchant
+  unenchant:
+    description: desc.unenchant
+    usage: /unenchant
+    permission: servercore.command.unenchant
+  unbreakable:
+    description: desc.unbreakable
+    usage: /unbreakable
+    permission: servercore.command.unbreakable
+  durability:
+    description: desc.durability
+    usage: /durability
+    permission: servercore.command.durability
+  more:
+    description: desc.more
+    usage: /more
+    permission: servercore.command.more
+  head:
+    description: desc.head
+    usage: /head
+    permission: servercore.command.head
+  itemcmdata:
+    description: desc.itemcmdata
+    usage: /itemcmdata
+    permission: servercore.command.itemcmdata
+  hideflags:
+    description: desc.hideflags
+    usage: /hideflags
+    permission: servercore.command.hideflags
+  anvil:
+    description: desc.anvil
+    usage: /anvil
+    permission: servercore.command.anvil
+  grindstone:
+    description: desc.grindstone
+    usage: /grindstone
+    permission: servercore.command.grindstone
+  stonecutter:
+    description: desc.stonecutter
+    usage: /stonecutter
+    permission: servercore.command.stonecutter
+  smithingtable:
+    description: desc.smithingtable
+    usage: /smithingtable
+    permission: servercore.command.smithingtable
+  enchantingtable:
+    description: desc.enchantingtable
+    usage: /enchantingtable
+    permission: servercore.command.enchantingtable
+  invsee:
+    description: desc.invsee
+    usage: '/invsee <player> [edit|pending|cancel confirm]'
+    permission: servercore.command.invsee
+    aliases: [inv]
+  invsave:
+    description: desc.invsave
+    usage: /invsave
+    permission: servercore.command.invsave
+  invload:
+    description: desc.invload
+    usage: /invload
+    permission: servercore.command.invload
+  invlist:
+    description: desc.invlist
+    usage: /invlist
+    permission: servercore.command.invlist
+  invcheck:
+    description: desc.invcheck
+    usage: /invcheck
+    permission: servercore.command.invcheck
+  invremove:
+    description: desc.invremove
+    usage: /invremove
+    permission: servercore.command.invremove
+  blocklog:
+    description: desc.blocklog
+    usage: /blocklog
+    permission: servercore.command.blocklog
+    aliases: [scprotect]
+  ban:
+    description: extra.cmd.ban
+    usage: '/ban <player> [reason]'
+    permission: servercore.command.ban
+  tempban:
+    description: extra.cmd.tempban
+    usage: '/tempban <player> <time> [reason]'
+    permission: servercore.command.tempban
+  unban:
+    description: extra.cmd.unban
+    usage: '/unban <player>'
+    permission: servercore.command.unban
+  mute:
+    description: extra.cmd.mute
+    usage: '/mute <player> [reason]'
+    permission: servercore.command.mute
+  tempmute:
+    description: extra.cmd.tempmute
+    usage: '/tempmute <player> <time> [reason]'
+    permission: servercore.command.tempmute
+  unmute:
+    description: extra.cmd.unmute
+    usage: '/unmute <player>'
+    permission: servercore.command.unmute
+  warn:
+    description: extra.cmd.warn
+    usage: '/warn <player> [reason]'
+    permission: servercore.command.warn
+  warnings:
+    description: extra.cmd.warnings
+    usage: '/warnings <player>'
+    permission: servercore.command.warnings
+  modhistory:
+    description: extra.cmd.modhistory
+    usage: '/modhistory <player>'
+    permission: servercore.command.modhistory
+  setjail:
+    description: extra.cmd.setjail
+    usage: '/setjail'
+    permission: servercore.command.setjail
+  jail:
+    description: extra.cmd.jail
+    usage: '/jail <player>'
+    permission: servercore.command.jail
+  unjail:
+    description: extra.cmd.unjail
+    usage: '/unjail <player>'
+    permission: servercore.command.unjail
+  afk:
+    description: extra.cmd.afk
+    usage: '/afk'
+    permission: servercore.command.afk
+  afklist:
+    description: extra.cmd.afklist
+    usage: '/afklist'
+    permission: servercore.command.afklist
+  daily:
+    description: extra.cmd.daily
+    usage: '/daily'
+    permission: servercore.command.daily
+  stats:
+    description: extra.cmd.stats
+    usage: '/stats [player]'
+    permission: servercore.command.stats
+  mail:
+    description: extra.cmd.mail
+    usage: '/mail <send|read|clear|toggle>'
+    permission: servercore.command.mail
+  bank:
+    description: extra.cmd.bank
+    usage: '/bank [deposit|withdraw] [amount]'
+    permission: servercore.command.bank
+  flycharge:
+    description: extra.cmd.flycharge
+    usage: '/flycharge <seconds>'
+    permission: servercore.command.flycharge
+  elytraboost:
+    description: extra.cmd.elytraboost
+    usage: '/elytraboost'
+    permission: servercore.command.elytraboost
+  scoreboard:
+    description: extra.cmd.scoreboard
+    usage: '/scoreboard'
+    permission: servercore.command.scoreboard
+  hologram:
+    description: extra.cmd.hologram
+    usage: '/hologram <create|text|move|remove|list>'
+    permission: servercore.command.hologram
+  portal:
+    description: extra.cmd.portal
+    usage: '/portal <setfrom|setto|remove|list>'
+    permission: servercore.command.portal
+  elevator:
+    description: extra.cmd.elevator
+    usage: '/elevator <set|go|remove|list>'
+    permission: servercore.command.elevator
+  spawner:
+    description: extra.cmd.spawner
+    usage: '/spawner <info|type|delay|count>'
+    permission: servercore.command.spawner
+  spawnmob:
+    description: extra.cmd.spawnmob
+    usage: '/spawnmob <mob> [count]'
+    permission: servercore.command.spawnmob
+  recipe:
+    description: extra.cmd.recipe
+    usage: '/recipe <add|remove|list>'
+    permission: servercore.command.recipe
+  announce:
+    description: extra.cmd.announce
+    usage: '/announce <add|remove|list>'
+    permission: servercore.command.announce
+  schedule:
+    description: extra.cmd.schedule
+    usage: '/schedule <add|remove|list>'
+    permission: servercore.command.schedule
+  bossbar:
+    description: extra.cmd.bossbar
+    usage: '/bossbar <set|clear>'
+    permission: servercore.command.bossbar
+  backup:
+    description: extra.cmd.backup
+    usage: '/backup <create|list>'
+    permission: servercore.command.backup
+permissions:
+  servercore.command.invsee.offline:
+    default: op
+  # Additional permission is deliberately NOT inherited by servercore.admin.
+  servercore.command.invsee.offline.edit:
+    default: false
+  servercore.command.ban:
+    default: op
+  servercore.command.tempban:
+    default: op
+  servercore.command.unban:
+    default: op
+  servercore.command.mute:
+    default: op
+  servercore.command.tempmute:
+    default: op
+  servercore.command.unmute:
+    default: op
+  servercore.command.warn:
+    default: op
+  servercore.command.warnings:
+    default: op
+  servercore.command.modhistory:
+    default: op
+  servercore.command.setjail:
+    default: op
+  servercore.command.jail:
+    default: op
+  servercore.command.unjail:
+    default: op
+  servercore.command.afk:
+    default: true
+  servercore.command.afklist:
+    default: true
+  servercore.command.daily:
+    default: true
+  servercore.command.stats:
+    default: true
+  servercore.command.mail:
+    default: true
+  servercore.command.bank:
+    default: true
+  servercore.command.flycharge:
+    default: op
+  servercore.command.elytraboost:
+    default: op
+  servercore.command.scoreboard:
+    default: true
+  servercore.command.hologram:
+    default: op
+  servercore.command.portal:
+    default: true
+  servercore.command.elevator:
+    default: true
+  servercore.command.spawner:
+    default: op
+  servercore.command.spawnmob:
+    default: op
+  servercore.command.recipe:
+    default: op
+  servercore.command.announce:
+    default: op
+  servercore.command.schedule:
+    default: op
+  servercore.command.bossbar:
+    default: op
+  servercore.command.backup:
+    default: op
+  servercore.mod.protected:
+    default: false
+  servercore.mod.bypass:
+    default: false
+  servercore.command.stats.others:
+    default: op
+  servercore.command.hologram.manage:
+    default: op
+  servercore.command.portal.manage:
+    default: op
+  servercore.command.portal.use:
+    default: true
+  servercore.command.elevator.manage:
+    default: op
+  servercore.command.elevator.use:
+    default: true
+  servercore.command.spawner.manage:
+    default: op
+  servercore.command.recipe.manage:
+    default: op
+  servercore.command.item:
+    default: op
+  servercore.command.give:
+    default: op
+  servercore.command.giveall:
+    default: op
+  servercore.command.itemname:
+    default: op
+  servercore.command.itemlore:
+    default: op
+  servercore.command.iteminfo:
+    default: op
+  servercore.command.enchant:
+    default: op
+  servercore.command.unenchant:
+    default: op
+  servercore.command.unbreakable:
+    default: op
+  servercore.command.durability:
+    default: op
+  servercore.command.more:
+    default: op
+  servercore.command.head:
+    default: op
+  servercore.command.itemcmdata:
+    default: op
+  servercore.command.hideflags:
+    default: op
+  servercore.command.anvil:
+    default: op
+  servercore.command.grindstone:
+    default: op
+  servercore.command.stonecutter:
+    default: op
+  servercore.command.smithingtable:
+    default: op
+  servercore.command.enchantingtable:
+    default: op
+  servercore.command.invsee:
+    default: op
+  servercore.command.invsave:
+    default: op
+  servercore.command.invload:
+    default: op
+  servercore.command.invlist:
+    default: op
+  servercore.command.invcheck:
+    default: op
+  servercore.command.invremove:
+    default: op
+  servercore.command.blocklog:
+    default: op
+  servercore.command.enchant.unsafe:
+    default: op
+  servercore.command.enchant.extended:
+    default: op
+  servercore.command.invsee.edit:
+    default: op
+  servercore.blocklog.inspect:
+    default: op
+  servercore.blocklog.lookup:
+    default: op
+  servercore.blocklog.rollback:
+    default: op
+  servercore.command.priority:
+    default: op
+  servercore.command.showdomain:
+    default: op
+  servercore.command.kits:
+    default: true
+  servercore.command.kits.edit:
+    default: op
+  servercore.kit.default:
+    default: true
+  servercore.kit.vip:
+    default: op
+  servercore.kit.mvp:
+    default: op
+  servercore.kit.delta:
+    default: op
+  servercore.kit.deltaplus:
+    default: op
+  servercore.command.sellgui:
+    default: true
+  servercore.command.worthlist:
+    default: true
+  servercore.command.primlaungugage:
+    default: op
+  servercore.command.balance:
+    default: true
+  servercore.command.money:
+    default: true
+  servercore.command.baltop:
+    default: true
+  servercore.command.pay:
+    default: true
+  servercore.command.paytoggle:
+    default: true
+  servercore.command.eco:
+    default: op
+  servercore.command.worth:
+    default: true
+  servercore.command.setworth:
+    default: op
+  servercore.command.sell:
+    default: true
+  servercore.command.transactions:
+    default: true
+  servercore.command.balance.others:
+    default: op
+  servercore.command.transactions.others:
+    default: op
+  servercore.command.eco.give:
+    default: op
+  servercore.command.eco.take:
+    default: op
+  servercore.command.eco.set:
+    default: op
+  servercore.command.eco.reset:
+    default: op
+  servercore.command.sell.all:
+    default: true
+  servercore.bypass.cooldown:
+    default: op
+  servercore.bypass.protection:
+    default: op
+  servercore.bypass.teleportdelay:
+    default: op
+  servercore.command.back:
+    default: op
+  servercore.command.broadcast:
+    default: op
+  servercore.command.clear:
+    default: op
+  servercore.command.clear.others:
+    default: op
+  servercore.command.day:
+    default: op
+  servercore.command.dback:
+    default: op
+  servercore.command.delhome:
+    default: true
+  servercore.command.delwarp:
+    default: op
+  servercore.command.enderchest:
+    default: op
+  servercore.command.enderchest.others:
+    default: op
+  servercore.command.ext:
+    default: op
+  servercore.command.ext.others:
+    default: op
+  servercore.command.feed:
+    default: op
+  servercore.command.feed.others:
+    default: op
+  servercore.command.fly:
+    default: op
+  servercore.command.fly.others:
+    default: op
+  servercore.command.flyspeed:
+    default: op
+  servercore.command.flyspeed.others:
+    default: op
+  servercore.command.flyspeed.unlimited:
+    default: op
+  servercore.command.freeze:
+    default: op
+  servercore.command.freeze.others:
+    default: op
+  servercore.command.glow:
+    default: op
+  servercore.command.glow.others:
+    default: op
+  servercore.command.gm:
+    default: op
+  servercore.command.gm.others:
+    default: op
+  servercore.command.gma:
+    default: op
+  servercore.command.gma.others:
+    default: op
+  servercore.command.gmc:
+    default: op
+  servercore.command.gmc.others:
+    default: op
+  servercore.command.gms:
+    default: op
+  servercore.command.gms.others:
+    default: op
+  servercore.command.gmsp:
+    default: op
+  servercore.command.gmsp.others:
+    default: op
+  servercore.command.god:
+    default: op
+  servercore.command.god.others:
+    default: op
+  servercore.command.hat:
+    default: op
+  servercore.command.heal:
+    default: op
+  servercore.command.heal.others:
+    default: op
+  servercore.command.home:
+    default: true
+  servercore.command.homes:
+    default: true
+  servercore.command.kick:
+    default: op
+  servercore.command.kill:
+    default: op
+  servercore.command.kill.others:
+    default: op
+  servercore.command.msg:
+    default: true
+  servercore.command.msgtoggle:
+    default: true
+  servercore.command.night:
+    default: op
+  servercore.command.ping:
+    default: true
+  servercore.command.ping.others:
+    default: op
+  servercore.command.pos:
+    default: true
+  servercore.command.pos.others:
+    default: op
+  servercore.command.rain:
+    default: op
+  servercore.command.reload:
+    default: op
+  servercore.command.renamehome:
+    default: true
+  servercore.command.renamewarp:
+    default: op
+  servercore.command.repair:
+    default: op
+  servercore.command.repair.others:
+    default: op
+  servercore.command.reply:
+    default: true
+  servercore.command.sethome:
+    default: true
+  servercore.command.setspawn:
+    default: op
+  servercore.command.setwarp:
+    default: op
+  servercore.command.spawn:
+    default: true
+  servercore.command.spawn.others:
+    default: op
+  servercore.command.speed:
+    default: op
+  servercore.command.speed.others:
+    default: op
+  servercore.command.speed.unlimited:
+    default: op
+  servercore.command.storm:
+    default: op
+  servercore.command.sun:
+    default: op
+  servercore.command.tfly:
+    default: op
+  servercore.command.tfly.others:
+    default: op
+  servercore.command.top:
+    default: op
+  servercore.command.tp:
+    default: op
+  servercore.command.tp.others:
+    default: op
+  servercore.command.tpa:
+    default: true
+  servercore.command.tpaccept:
+    default: true
+  servercore.command.tpahere:
+    default: true
+  servercore.command.tpcancel:
+    default: true
+  servercore.command.tpdeny:
+    default: true
+  servercore.command.tphere:
+    default: op
+  servercore.command.tphere.others:
+    default: op
+  servercore.command.tppos:
+    default: op
+  servercore.command.tptoggle:
+    default: true
+  servercore.command.trash:
+    default: op
+  servercore.command.ungod:
+    default: op
+  servercore.command.ungod.others:
+    default: op
+  servercore.command.vanish:
+    default: op
+  servercore.command.vanish.others:
+    default: op
+  servercore.command.walkspeed:
+    default: op
+  servercore.command.walkspeed.others:
+    default: op
+  servercore.command.walkspeed.unlimited:
+    default: op
+  servercore.command.warp:
+    default: true
+  servercore.command.warps:
+    default: true
+  servercore.command.workbench:
+    default: op
+  servercore.homes.unlimited:
+    default: op
+  servercore.protect.kick:
+    default: op
+  servercore.vanish.see:
+    default: op
+  servercore.warp.all:
+    default: op
+  servercore.admin:
+    default: op
+    children:
+      servercore.bypass.cooldown: true
+      servercore.bypass.protection: true
+      servercore.bypass.teleportdelay: true
+      servercore.command.back: true
+      servercore.command.broadcast: true
+      servercore.command.clear: true
+      servercore.command.clear.others: true
+      servercore.command.day: true
+      servercore.command.dback: true
+      servercore.command.delhome: true
+      servercore.command.delwarp: true
+      servercore.command.enderchest: true
+      servercore.command.enderchest.others: true
+      servercore.command.ext: true
+      servercore.command.ext.others: true
+      servercore.command.feed: true
+      servercore.command.feed.others: true
+      servercore.command.fly: true
+      servercore.command.fly.others: true
+      servercore.command.flyspeed: true
+      servercore.command.flyspeed.others: true
+      servercore.command.flyspeed.unlimited: true
+      servercore.command.freeze: true
+      servercore.command.freeze.others: true
+      servercore.command.glow: true
+      servercore.command.glow.others: true
+      servercore.command.gm: true
+      servercore.command.gm.others: true
+      servercore.command.gma: true
+      servercore.command.gma.others: true
+      servercore.command.gmc: true
+      servercore.command.gmc.others: true
+      servercore.command.gms: true
+      servercore.command.gms.others: true
+      servercore.command.gmsp: true
+      servercore.command.gmsp.others: true
+      servercore.command.god: true
+      servercore.command.god.others: true
+      servercore.command.hat: true
+      servercore.command.heal: true
+      servercore.command.heal.others: true
+      servercore.command.home: true
+      servercore.command.homes: true
+      servercore.command.kick: true
+      servercore.command.kill: true
+      servercore.command.kill.others: true
+      servercore.command.msg: true
+      servercore.command.msgtoggle: true
+      servercore.command.night: true
+      servercore.command.ping: true
+      servercore.command.ping.others: true
+      servercore.command.pos: true
+      servercore.command.pos.others: true
+      servercore.command.rain: true
+      servercore.command.reload: true
+      servercore.command.renamehome: true
+      servercore.command.renamewarp: true
+      servercore.command.repair: true
+      servercore.command.repair.others: true
+      servercore.command.reply: true
+      servercore.command.sethome: true
+      servercore.command.setspawn: true
+      servercore.command.setwarp: true
+      servercore.command.spawn: true
+      servercore.command.spawn.others: true
+      servercore.command.speed: true
+      servercore.command.speed.others: true
+      servercore.command.speed.unlimited: true
+      servercore.command.storm: true
+      servercore.command.sun: true
+      servercore.command.tfly: true
+      servercore.command.tfly.others: true
+      servercore.command.top: true
+      servercore.command.tp: true
+      servercore.command.tp.others: true
+      servercore.command.tpa: true
+      servercore.command.tpaccept: true
+      servercore.command.tpahere: true
+      servercore.command.tpcancel: true
+      servercore.command.tpdeny: true
+      servercore.command.tphere: true
+      servercore.command.tphere.others: true
+      servercore.command.tppos: true
+      servercore.command.tptoggle: true
+      servercore.command.trash: true
+      servercore.command.ungod: true
+      servercore.command.ungod.others: true
+      servercore.command.vanish: true
+      servercore.command.vanish.others: true
+      servercore.command.walkspeed: true
+      servercore.command.walkspeed.others: true
+      servercore.command.walkspeed.unlimited: true
+      servercore.command.warp: true
+      servercore.command.warps: true
+      servercore.command.workbench: true
+      servercore.homes.unlimited: true
+      servercore.vanish.see: true
+      servercore.warp.all: true
+      servercore.command.primlaungugage: true
+      servercore.command.balance: true
+      servercore.command.money: true
+      servercore.command.baltop: true
+      servercore.command.pay: true
+      servercore.command.paytoggle: true
+      servercore.command.eco: true
+      servercore.command.worth: true
+      servercore.command.setworth: true
+      servercore.command.sell: true
+      servercore.command.transactions: true
+      servercore.command.balance.others: true
+      servercore.command.transactions.others: true
+      servercore.command.eco.give: true
+      servercore.command.eco.take: true
+      servercore.command.eco.set: true
+      servercore.command.eco.reset: true
+      servercore.command.sell.all: true
+      servercore.command.sellgui: true
+      servercore.command.worthlist: true
+      servercore.command.kits: true
+      servercore.command.kits.edit: true
+      servercore.kit.default: true
+      servercore.kit.vip: true
+      servercore.kit.mvp: true
+      servercore.kit.delta: true
+      servercore.kit.deltaplus: true
+      servercore.command.showdomain: true
+      servercore.command.priority: true
+      servercore.command.item: true
+      servercore.command.give: true
+      servercore.command.giveall: true
+      servercore.command.itemname: true
+      servercore.command.itemlore: true
+      servercore.command.iteminfo: true
+      servercore.command.enchant: true
+      servercore.command.unenchant: true
+      servercore.command.unbreakable: true
+      servercore.command.durability: true
+      servercore.command.more: true
+      servercore.command.head: true
+      servercore.command.itemcmdata: true
+      servercore.command.hideflags: true
+      servercore.command.anvil: true
+      servercore.command.grindstone: true
+      servercore.command.stonecutter: true
+      servercore.command.smithingtable: true
+      servercore.command.enchantingtable: true
+      servercore.command.invsee: true
+      servercore.command.invsave: true
+      servercore.command.invload: true
+      servercore.command.invlist: true
+      servercore.command.invcheck: true
+      servercore.command.invremove: true
+      servercore.command.blocklog: true
+      servercore.command.enchant.unsafe: true
+      servercore.command.enchant.extended: true
+      servercore.command.invsee.edit: true
+      servercore.blocklog.inspect: true
+      servercore.blocklog.lookup: true
+      servercore.blocklog.rollback: true
+      servercore.command.ban: true
+      servercore.command.tempban: true
+      servercore.command.unban: true
+      servercore.command.mute: true
+      servercore.command.tempmute: true
+      servercore.command.unmute: true
+      servercore.command.warn: true
+      servercore.command.warnings: true
+      servercore.command.modhistory: true
+      servercore.command.setjail: true
+      servercore.command.jail: true
+      servercore.command.unjail: true
+      servercore.command.afk: true
+      servercore.command.afklist: true
+      servercore.command.daily: true
+      servercore.command.stats: true
+      servercore.command.mail: true
+      servercore.command.bank: true
+      servercore.command.flycharge: true
+      servercore.command.elytraboost: true
+      servercore.command.scoreboard: true
+      servercore.command.hologram: true
+      servercore.command.portal: true
+      servercore.command.elevator: true
+      servercore.command.spawner: true
+      servercore.command.spawnmob: true
+      servercore.command.recipe: true
+      servercore.command.announce: true
+      servercore.command.schedule: true
+      servercore.command.bossbar: true
+      servercore.command.backup: true
+      servercore.command.stats.others: true
+      servercore.command.hologram.manage: true
+      servercore.command.portal.manage: true
+      servercore.command.portal.use: true
+      servercore.command.elevator.manage: true
+      servercore.command.elevator.use: true
+      servercore.command.spawner.manage: true
+      servercore.command.recipe.manage: true
+      servercore.command.invsee.offline: true

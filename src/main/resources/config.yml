@@ -1,0 +1,65 @@
+# ServerCore 0.5.1 — nastavení první verze
+prefix: '&8[&bServerCore&8] &7'
+movement:
+  persist-speeds: true
+  persist-flight: false
+  max-temporary-flight-seconds: 86400
+teleport:
+  delay-seconds: 3
+  cooldown-seconds: 5
+  request-seconds: 60
+  safe-destinations: true
+homes:
+  default-limit: 3
+  maximum-limit: 100
+
+# Global language of all ServerCore messages: ENG, CZ, SK, ES.
+primary-language: CZ
+economy:
+  # File remains default. SQL covers economy only. Change only with a backup and restart.
+  storage: file
+  mysql:
+    url: 'jdbc:mysql://localhost:3306/servercore?sslMode=VERIFY_IDENTITY'
+    user: ''
+    password: ''
+  # Applies to new accounts and /eco reset; restart after changing.
+  starting-balance: '100.00'
+  currency-symbol: '$'
+  currency-singular: 'coin'
+  currency-plural: 'coins'
+  # 100 basis points = 1%; charged to sender in addition to the payment.
+  pay-tax-basis-points: 0
+  # Register as Vault economy provider when Vault is installed (restart required).
+  vault-provider: true
+  # Price per ordinary item; unlisted items are not sold.
+  worth:
+    COBBLESTONE: '0.10'
+    IRON_INGOT: '5.00'
+    GOLD_INGOT: '10.00'
+    DIAMOND: '50.00'
+    EMERALD: '25.00'
+
+# Hide namespaced root commands (minecraft:give, servercore:kick, etc.) from player suggestions.
+# The commands themselves and their permissions are not changed.
+commands:
+  show-domain: false
+  # Short root label -> namespaced destination, e.g. kick: 'litebans:kick'
+  priorities: {}
+inventory:
+  max-backups: 50
+  backup-on-death: true
+  cache-on-quit: true
+  offline-edits-enabled: true
+  offline-edit-expiry-days: 7
+  # If true, the submitting admin must be online and still authorized at application.
+  offline-edit-require-online-editor: false
+blocklog:
+  enabled: true
+
+extras:
+  afk-seconds: 300
+  daily-money: '25.00'
+  flycharge-enabled: false
+  flycharge-per-second: '0.10'
+  elytra-speed: 1.3
+  scheduled-commands-enabled: false
