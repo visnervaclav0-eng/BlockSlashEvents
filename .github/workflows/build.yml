@@ -15,5 +15,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: BlockSlashEvents-JAR
-          path: target/BlockSlashEvents.jar
+          path: '**/target/*.jar'
           if-no-files-found: error
